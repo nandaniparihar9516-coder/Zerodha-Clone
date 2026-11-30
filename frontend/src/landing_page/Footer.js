@@ -16,35 +16,35 @@ function Footer() {
           </div>
           <div className="col">
             <p>Company</p>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               About
             </a>
             <br></br>
-            <a className="anchor " href="">
+            <a className="anchor " href="#">
               Philosophy
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Press & media
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Careers
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Zerodha Cares (CSR)
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Zerodha.tech
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Open source
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Referral program
             </a>
           </div>
