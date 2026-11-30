@@ -21,23 +21,23 @@ function Hero() {
             placeholder="Eg. how do i activative F&O ,why is my order getting rejected.."
           />
           <br></br>
-          <a style={{ color: "white" }} href="">
+          <a style={{ color: "white" }} href="#">
             Track account opening{" "}
           </a>
 
-          <a style={{ color: "white" }} href="">
+          <a style={{ color: "white" }} href="#">
             Track segment activation{" "}
           </a>
 
-          <a style={{ color: "white" }} href="">
+          <a style={{ color: "white" }} href="#">
             intraday{" "}
           </a>
           <br></br>
-          <a style={{ color: "white" }} href="">
+          <a style={{ color: "white" }} href="#">
             margins{" "}
           </a>
 
-          <a style={{ color: "white" }} href="">
+          <a style={{ color: "white" }} href="#">
             Kite user manual{" "}
           </a>
         </div>
@@ -46,12 +46,12 @@ function Hero() {
           <h2>Featured </h2>
           <ol type="1">
             <li>
-              <a style={{ color: "white" }} href="">
+              <a style={{ color: "white" }} href="#">
                 Current Takeovers and Delisting - january 2024{" "}
               </a>
             </li>
             <li>
-              <a style={{ color: "white" }} href="">
+              <a style={{ color: "white" }} href="#">
                 Latest Intrady levenges - MIS & CO{" "}
               </a>
             </li>

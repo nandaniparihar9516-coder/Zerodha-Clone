@@ -55,65 +55,65 @@ function Footer() {
               Contact us
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Support portal
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               How to file a complaint?
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Status of your complaints
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Bulletin
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Circular
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Z-Connect blog
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Downloads
             </a>
           </div>
           <div className="col">
             <p>Account</p>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Open demat account
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Minor demat account
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               NRI demat account
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               HUF demat account
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Commodity
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Dematerialisation
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Fund transfer
             </a>
             <br></br>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               MTF
             </a>
           </div>
