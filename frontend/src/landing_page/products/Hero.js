@@ -9,7 +9,7 @@ function Hero() {
         </p>
         <p className="fs-6 mb-5">
           Check out our{" "}
-          <a href="" style={{ textDecoration: "none" }}>
+          <a href="#" style={{ textDecoration: "none" }}>
             investment offerings →
           </a>{" "}
         </p>

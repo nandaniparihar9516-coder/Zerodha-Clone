@@ -204,37 +204,37 @@ function Footer() {
         </div>
       </div>
       <p className="ms-5">
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           NSE
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           BSE
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           MCX
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           MSEI
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Terms & conditions
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Policies & procedures
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Privacy policy
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Disclosure
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           For investor's attention
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Investor charter
         </a>
-        <a className=" text-muted foot" href="">
+        <a className=" text-muted foot" href="#">
           Sitemap
         </a>
       </p>

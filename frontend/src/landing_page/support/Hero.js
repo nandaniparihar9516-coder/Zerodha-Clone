@@ -4,7 +4,7 @@ function Hero() {
     <section className="container-fluid" id="supportHero">
       <div className="p-3 mt-5 mb-3" id="supportWraper">
         <h4>Support Portal</h4>
-        <a style={{ color: "white", marginRight: "200px" }} href="">
+        <a style={{ color: "white", marginRight: "200px" }} href="#">
           Track Tickets
         </a>
       </div>

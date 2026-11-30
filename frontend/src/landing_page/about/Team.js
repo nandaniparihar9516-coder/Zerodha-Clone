@@ -33,15 +33,15 @@ function Team() {
             <p>Playing basketball is his zen.</p>
             <p>
               Connect on{" "}
-              <a href="" className="text-decoration-none">
+              <a href="#" className="text-decoration-none">
                 Homepage
               </a>{" "}
               /
-              <a href="" className="text-decoration-none">
+              <a href="#" className="text-decoration-none">
                 TradingQnA
               </a>{" "}
               /{" "}
-              <a href="" className="text-decoration-none">
+              <a href="#" className="text-decoration-none">
                 Twitter
               </a>
             </p>
