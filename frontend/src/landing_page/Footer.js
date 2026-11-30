@@ -6,6 +6,7 @@ function Footer() {
         <div className="row mt-5">
           <div className="col">
             <img
+              alt="company logo"
               src="media/images/logo.svg"
               style={{
                 width: "70%",
@@ -50,7 +51,7 @@ function Footer() {
 
           <div className="col ">
             <p>Support</p>
-            <a className="anchor" href="">
+            <a className="anchor" href="#">
               Contact us
             </a>
             <br></br>
