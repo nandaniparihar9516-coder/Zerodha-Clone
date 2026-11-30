@@ -21,7 +21,8 @@ app.use(
       "http://localhost:3001",
       "https://6b0d3f9582660f6e87cb9e26--zerodha-clone-36p9.netlify.app/",
     ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
     credentials: true,
   }),
 );
