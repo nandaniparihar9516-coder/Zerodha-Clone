@@ -15,7 +15,7 @@ const SellActionWindow = ({ uid }) => {
     console.log("sell clicked");
     console.log(uid, stockQuantity, stockPrice);
     axios
-      .post("http://localhost:3002/newOrder", {
+      .post("https://zerodha-clone-7e2t.onrender.com/newOrder", {
         name: uid,
         qty: stockQuantity,
         price: stockPrice,

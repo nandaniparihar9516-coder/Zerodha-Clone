@@ -5,10 +5,12 @@ import axios from "axios";
 const Orders = () => {
   const [allOrders, setallOrders] = useState([]);
   useEffect(() => {
-    axios.get("http://localhost:3002/allOrders").then((res) => {
-      console.log(res.data);
-      setallOrders(res.data);
-    });
+    axios
+      .get("https://zerodha-clone-7e2t.onrender.com/allOrders")
+      .then((res) => {
+        console.log(res.data);
+        setallOrders(res.data);
+      });
   }, []);
   return (
     <>

@@ -7,10 +7,12 @@ const Positions = () => {
   const [allPositions, setAllPositons] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allPositions").then((res) => {
-      console.log(res.data);
-      setAllPositons(res.data);
-    });
+    axios
+      .get("https://zerodha-clone-7e2t.onrender.com/allPositions")
+      .then((res) => {
+        console.log(res.data);
+        setAllPositons(res.data);
+      });
   }, []);
   return (
     <>

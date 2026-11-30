@@ -14,7 +14,7 @@ const Home = () => {
         navigate("/login");
       }
       const { data } = await axios.post(
-        "http://localhost:4000",
+        "https://zerodha-clone-7e2t.onrender.com/",
         {},
         { withCredentials: true },
       );
