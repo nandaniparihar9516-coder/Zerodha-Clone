@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { GeneralContext } from "./GeneralContext";
-
+import GeneralContext from "./GeneralContext";
 const BuyActionWindow = ({ uid }) => {
   const { closeBuyWindow } = React.useContext(GeneralContext);
 
