@@ -1,68 +1,72 @@
-import React, { useState, useContext } from "react";
-import { Link } from "react-router-dom";
-
+import React, { useState } from "react";
 import axios from "axios";
-
-import GeneralContext from "./GeneralContext";
-
-import "./BuyActionWindow.css";
+import { GeneralContext } from "./GeneralContext";
 
 const BuyActionWindow = ({ uid }) => {
-  const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
-  const generalContext = useContext(GeneralContext);
-  const handleBuyClick = () => {
-    axios.post("https://zerodha-clone-7e2t.onrender.com/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
-    generalContext.closeBuyWindow();
-  };
+  const { closeBuyWindow } = React.useContext(GeneralContext);
 
-  const handleCancelClick = () => {
-    generalContext.closeBuyWindow();
+  const [qty, setQty] = useState(1);
+  const [price, setPrice] = useState(0);
+
+  const handleBuyClick = async () => {
+    try {
+      const response = await axios.post(
+        "https://zerodha-clone-7e2t.onrender.com/newOrder",
+        {
+          name: uid,
+          qty: Number(qty),
+          price: Number(price),
+          mode: "BUY",
+        },
+        {
+          withCredentials: true,
+        },
+      );
+
+      console.log("Buy order successful:", response.data);
+      closeBuyWindow();
+    } catch (error) {
+      console.error("Buy order failed:", error);
+      alert(error.response?.data?.message || "Unable to place buy order");
+    }
   };
 
   return (
-    <div className="container" id="buy-window" draggable="true">
+    <div className="buy-window">
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
             <legend>Qty.</legend>
             <input
               type="number"
-              name="qty"
-              id="qty"
-              onChange={(e) => setStockQuantity(e.target.value)}
-              value={stockQuantity}
+              value={qty}
+              onChange={(e) => setQty(e.target.value)}
+              min="1"
             />
           </fieldset>
+
           <fieldset>
             <legend>Price</legend>
             <input
               type="number"
-              name="price"
-              id="price"
-              step="0.05"
-              onChange={(e) => setStockPrice(e.target.value)}
-              value={stockPrice}
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              min="0"
             />
           </fieldset>
         </div>
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
-        <div>
-          <Link to="" className="btn btn-blue" onClick={handleBuyClick}>
-            Buy
-          </Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
-            Cancel
-          </Link>
-        </div>
+        <span>Margin required ₹{qty * price}</span>
+
+        <button className="btn btn-blue" onClick={handleBuyClick}>
+          Buy
+        </button>
+
+        <button className="btn btn-grey" onClick={closeBuyWindow}>
+          Cancel
+        </button>
       </div>
     </div>
   );

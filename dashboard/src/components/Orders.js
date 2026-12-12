@@ -4,17 +4,24 @@ import axios from "axios";
 
 const Orders = () => {
   const [allOrders, setallOrders] = useState([]);
+
   useEffect(() => {
     axios
-      .get("https://zerodha-clone-7e2t.onrender.com/allOrders")
+      .get("https://zerodha-clone-7e2t.onrender.com/allOrders", {
+        withCredentials: true,
+      })
       .then((res) => {
         console.log(res.data);
         setallOrders(res.data);
+      })
+      .catch((error) => {
+        console.error("Orders fetch failed:", error);
       });
   }, []);
+
   return (
     <>
-      <h3 className="title">Orders({allOrders.length})</h3>
+      <h3 className="title">Orders ({allOrders.length})</h3>
 
       {allOrders.length === 0 ? (
         <div className="orders">
@@ -29,24 +36,25 @@ const Orders = () => {
       ) : (
         <div className="order-table">
           <table>
-            <tr>
-              <th>Instrument</th>
-              <th>Qty.</th>
+            <tbody>
+              <tr>
+                <th>Instrument</th>
+                <th>Qty.</th>
+                <th>Price</th>
+                <th>Mode</th>
+              </tr>
 
-              <th>Price</th>
-
-              <th>Mode</th>
-            </tr>
-            {allOrders.map((order) => {
-              return (
-                <tr key={order._id}>
-                  <td>{order.name}</td>
-                  <td>{order.qty}</td>
-                  <td>{order.price}</td>
-                  <td>{order.mode}</td>
-                </tr>
-              );
-            })}
+              {allOrders.map((order) => {
+                return (
+                  <tr key={order._id}>
+                    <td>{order.name}</td>
+                    <td>{order.qty}</td>
+                    <td>{order.price}</td>
+                    <td>{order.mode}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
           </table>
         </div>
       )}

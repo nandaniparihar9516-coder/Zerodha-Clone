@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
+const { userVerification } = require("./Middlewares/middleWare");
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
@@ -14,13 +15,16 @@ const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  "https://zerodha-clone-1-frontend-565p.onrender.com",
+  "https://zerodha-clone-1-dashboard-ig1b.onrender.com",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "https://6b0d3f9582660f6e87cb9e26--zerodha-clone-36p9.netlify.app",
-    ],
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type"],
     credentials: true,
@@ -30,20 +34,20 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 
-app.get("/allHoldings", async (req, res) => {
+app.get("/allHoldings", userVerification, async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
   res.json(allHoldings);
 });
 
-app.get("/allpositions", async (req, res) => {
+app.get("/allpositions", userVerification, async (req, res) => {
   let allpositions = await PositionsModel.find({});
   res.json(allpositions);
 });
-app.get("/allOrders", async (req, res) => {
+app.get("/allOrders", userVerification, async (req, res) => {
   let allOrders = await OrdersModel.find({});
   res.json(allOrders);
 });
-app.post("/newOrder", async (req, res) => {
+app.post("/newOrder", userVerification, async (req, res) => {
   console.log("order aaya", req.body);
 
   let newOrder = new OrdersModel({
@@ -89,15 +93,22 @@ app.post("/newOrder", async (req, res) => {
   res.send("buy order save");
 });
 
-app.get("/allOrders", async (req, res) => {
-  const allOrders = await OrdersModel.find({});
-  res.json(allOrders);
-});
+// app.get("/allOrders", async (req, res) => {
+//   const allOrders = await OrdersModel.find({});
+//   res.json(allOrders);
+// });
 
 app.use(express.json());
 app.use("/", authRoute);
-app.listen(3002, () => {
-  console.log("app started");
-  mongoose.connect(uri);
-  console.log("db connected");
-});
+mongoose
+  .connect(uri)
+  .then(() => {
+    console.log("MongoDB connected");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed:", error);
+  });

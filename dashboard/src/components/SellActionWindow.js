@@ -1,78 +1,72 @@
-import React, { useState, useContext } from "react";
-import { Link } from "react-router-dom";
-
+import React, { useState } from "react";
 import axios from "axios";
-
-import GeneralContext from "./GeneralContext";
-
-import "./BuyActionWindow.css";
+import { GeneralContext } from "./GeneralContext";
 
 const SellActionWindow = ({ uid }) => {
-  const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
-  const generalContext = useContext(GeneralContext);
-  const handleSellClick = () => {
-    console.log("sell clicked");
-    console.log(uid, stockQuantity, stockPrice);
-    axios
-      .post("https://zerodha-clone-7e2t.onrender.com/newOrder", {
-        name: uid,
-        qty: stockQuantity,
-        price: stockPrice,
-        mode: "SELL",
-      })
-      .then(() => {
-        generalContext.closeSellWindow();
-      })
-      .catch((err) => {
-        console.log(err);
-        alert(err.response.data.message);
-        generalContext.closeSellWindow();
-      });
-  };
+  const { closeSellWindow } = React.useContext(GeneralContext);
 
-  const handleCancelClick = () => {
-    generalContext.closeSellWindow();
+  const [qty, setQty] = useState(1);
+  const [price, setPrice] = useState(0);
+
+  const handleSellClick = async () => {
+    try {
+      const response = await axios.post(
+        "https://zerodha-clone-7e2t.onrender.com/newOrder",
+        {
+          name: uid,
+          qty: Number(qty),
+          price: Number(price),
+          mode: "SELL",
+        },
+        {
+          withCredentials: true,
+        },
+      );
+
+      console.log("Sell order successful:", response.data);
+      closeSellWindow();
+    } catch (error) {
+      console.error("Sell order failed:", error);
+      alert(error.response?.data?.message || "Unable to place sell order");
+    }
   };
 
   return (
-    <div className="container" id="buy-window" draggable="true">
+    <div className="sell-window">
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
             <legend>Qty.</legend>
             <input
               type="number"
-              name="qty"
-              id="qty"
-              onChange={(e) => setStockQuantity(e.target.value)}
-              value={stockQuantity}
+              value={qty}
+              onChange={(e) => setQty(e.target.value)}
+              min="1"
             />
           </fieldset>
+
           <fieldset>
             <legend>Price</legend>
             <input
               type="number"
-              name="price"
-              id="price"
-              step="0.05"
-              onChange={(e) => setStockPrice(e.target.value)}
-              value={stockPrice}
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              min="0"
             />
           </fieldset>
         </div>
       </div>
 
       <div className="buttons">
-        <span>Margin required ₹140.65</span>
-        <div>
-          <Link to="" className=" btn btn-blue" onClick={handleSellClick}>
-            Sell
-          </Link>
-          <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
-            Cancel
-          </Link>
-        </div>
+        <span>Margin required ₹{qty * price}</span>
+
+        <button className="btn btn-red" onClick={handleSellClick}>
+          Sell
+        </button>
+
+        <button className="btn btn-grey" onClick={closeSellWindow}>
+          Cancel
+        </button>
       </div>
     </div>
   );
