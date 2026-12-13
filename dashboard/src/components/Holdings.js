@@ -3,8 +3,7 @@ import { VerticalGraph } from "./VerticalGraph";
 import axios from "axios";
 
 const Holdings = () => {
-  const [allHoldings, setAllHoldings] = useState([]);
-
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     axios
       .get("/api/allHoldings", {
@@ -16,11 +15,21 @@ const Holdings = () => {
       })
       .catch((error) => {
         console.error("Holdings fetch failed:", error);
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   }, []);
 
   const labels = allHoldings.map((subArray) => subArray.name);
-
+  if (isLoading) {
+    return (
+      <>
+        <h3 className="title">Holdings</h3>
+        <p>Loading holdings...</p>
+      </>
+    );
+  }
   const data = {
     labels,
     datasets: [

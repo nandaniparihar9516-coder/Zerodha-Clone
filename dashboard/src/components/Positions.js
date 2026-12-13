@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 
 const Positions = () => {
-  const [allPositions, setAllPositons] = useState([]);
-
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     axios
       .get("/api/allpositions", {
@@ -15,9 +14,19 @@ const Positions = () => {
       })
       .catch((error) => {
         console.error("Positions fetch failed:", error);
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   }, []);
-
+  if (isLoading) {
+    return (
+      <>
+        <h3 className="title">Positions</h3>
+        <p>Loading positions...</p>
+      </>
+    );
+  }
   return (
     <>
       <h3 className="title">Positions ({allPositions.length})</h3>

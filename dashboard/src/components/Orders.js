@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 
 const Orders = () => {
-  const [allOrders, setallOrders] = useState([]);
-
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
     axios
       .get("/api/allOrders", {
