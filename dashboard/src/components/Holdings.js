@@ -3,25 +3,27 @@ import { VerticalGraph } from "./VerticalGraph";
 import axios from "axios";
 
 const Holdings = () => {
+  const [allHoldings, setAllHoldings] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     axios
       .get("/api/allHoldings", {
         withCredentials: true,
       })
       .then((res) => {
-        console.log(res.data);
         setAllHoldings(res.data);
       })
       .catch((error) => {
         console.error("Holdings fetch failed:", error);
+        setError("Unable to load holdings.");
       })
       .finally(() => {
         setIsLoading(false);
       });
   }, []);
 
-  const labels = allHoldings.map((subArray) => subArray.name);
   if (isLoading) {
     return (
       <>
@@ -30,6 +32,13 @@ const Holdings = () => {
       </>
     );
   }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+  const labels = allHoldings.map((stock) => stock.name);
+
   const data = {
     labels,
     datasets: [
@@ -92,12 +101,14 @@ const Holdings = () => {
           </h5>
           <p>Total investment</p>
         </div>
+
         <div className="col">
           <h5>
             31,428.<span>95</span>
           </h5>
           <p>Current value</p>
         </div>
+
         <div className="col">
           <h5>1,553.40 (+5.20%)</h5>
           <p>P&L</p>

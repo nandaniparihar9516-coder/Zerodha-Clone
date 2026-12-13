@@ -2,23 +2,27 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 
 const Positions = () => {
+  const [allPositions, setAllPositons] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     axios
       .get("/api/allpositions", {
         withCredentials: true,
       })
       .then((res) => {
-        console.log(res.data);
         setAllPositons(res.data);
       })
       .catch((error) => {
         console.error("Positions fetch failed:", error);
+        setError("Unable to load positions.");
       })
       .finally(() => {
         setIsLoading(false);
       });
   }, []);
+
   if (isLoading) {
     return (
       <>
@@ -27,6 +31,11 @@ const Positions = () => {
       </>
     );
   }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
   return (
     <>
       <h3 className="title">Positions ({allPositions.length})</h3>

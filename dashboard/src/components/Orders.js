@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 
 const Orders = () => {
+  const [allOrders, setAllOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
   useEffect(() => {
     axios
       .get("/api/allOrders", {
@@ -11,12 +14,34 @@ const Orders = () => {
       })
       .then((res) => {
         console.log(res.data);
-        setallOrders(res.data);
+        setAllOrders(res.data);
       })
       .catch((error) => {
         console.error("Orders fetch failed:", error);
+        setError("Unable to load orders. Please try again.");
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   }, []);
+
+  if (isLoading) {
+    return (
+      <>
+        <h3 className="title">Orders</h3>
+        <p>Loading orders...</p>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <h3 className="title">Orders</h3>
+        <p>{error}</p>
+      </>
+    );
+  }
 
   return (
     <>
