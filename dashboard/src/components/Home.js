@@ -11,7 +11,7 @@ const Home = () => {
     const verifyUser = async () => {
       try {
         const { data } = await axios.post(
-          "/ api / ",
+          "/api/",
           {},
           {
             withCredentials: true,
