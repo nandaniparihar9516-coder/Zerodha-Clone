@@ -7,7 +7,7 @@ const Holdings = () => {
 
   useEffect(() => {
     axios
-      .get("https://zerodha-clone-7e2t.onrender.com/allHoldings", {
+      .get("/api/allHoldings", {
         withCredentials: true,
       })
       .then((res) => {

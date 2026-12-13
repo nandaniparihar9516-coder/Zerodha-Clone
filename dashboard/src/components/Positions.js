@@ -6,7 +6,7 @@ const Positions = () => {
 
   useEffect(() => {
     axios
-      .get("https://zerodha-clone-7e2t.onrender.com/allpositions", {
+      .get("/api/allpositions", {
         withCredentials: true,
       })
       .then((res) => {

@@ -7,7 +7,7 @@ const Orders = () => {
 
   useEffect(() => {
     axios
-      .get("https://zerodha-clone-7e2t.onrender.com/allOrders", {
+      .get("/api/allOrders", {
         withCredentials: true,
       })
       .then((res) => {

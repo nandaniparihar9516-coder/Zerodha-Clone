@@ -3,12 +3,10 @@ import axios from "axios";
 const Summary = () => {
   const [allHodings, setallHoldings] = useState([]);
   useEffect(() => {
-    axios
-      .get("https://zerodha-clone-7e2t.onrender.com/allHoldings")
-      .then((res) => {
-        console.log(res.data);
-        setallHoldings(res.data);
-      });
+    axios.get("/api/allHoldings").then((res) => {
+      console.log(res.data);
+      setallHoldings(res.data);
+    });
   }, []);
   return (
     <>

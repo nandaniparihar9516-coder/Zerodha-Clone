@@ -10,7 +10,7 @@ const BuyActionWindow = ({ uid }) => {
   const handleBuyClick = async () => {
     try {
       const response = await axios.post(
-        "https://zerodha-clone-7e2t.onrender.com/newOrder",
+        "/api/newOrder",
         {
           name: uid,
           qty: Number(qty),

@@ -11,7 +11,7 @@ const Home = () => {
     const verifyUser = async () => {
       try {
         const { data } = await axios.post(
-          "https://zerodha-clone-7e2t.onrender.com/",
+          "/ api / ",
           {},
           {
             withCredentials: true,
@@ -21,14 +21,12 @@ const Home = () => {
         if (data.status) {
           setIsVerified(true);
         } else {
-          window.location.href =
-            "https://zerodha-clone-1-frontend-565p.onrender.com/login";
+          window.location.href = "/login";
         }
       } catch (error) {
         console.error("Verification failed:", error);
 
-        window.location.href =
-          "https://zerodha-clone-1-frontend-565p.onrender.com/login";
+        window.location.href = "/login";
       } finally {
         setLoading(false);
       }

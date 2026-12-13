@@ -35,7 +35,7 @@ const Login = () => {
 
     try {
       const { data } = await axios.post(
-        "https://zerodha-clone-7e2t.onrender.com/login",
+        "/api/login",
         {
           ...inputValue,
         },
@@ -52,8 +52,7 @@ const Login = () => {
         handleSuccess(message);
 
         setTimeout(() => {
-          window.location.href =
-            "https://zerodha-clone-1-dashboard-ig1b.onrender.com";
+          window.location.href = "/dashboard";
         }, 1000);
       } else {
         handleError(message);
